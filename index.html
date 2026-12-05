@@ -8,60 +8,34 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Public+Sans:wght@400;500;600&display=swap">
 <style>
-:root{
-  color-scheme:light dark;
-  --bg:#f3f1ea; --panel:#fbfaf6; --ink:#1b211e; --muted:#5d6762; --line:#dcd9cf; --accent:#2c6a4d; --shadow:0 1px 2px rgba(20,30,25,.06),0 8px 24px rgba(20,30,25,.08);
-}
-@media (prefers-color-scheme:dark){:root{
-  --bg:#121614; --panel:#1a201d; --ink:#e8ece9; --muted:#9aa6a0; --line:#2b3430; --accent:#7cc39e; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
-}}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;min-height:100vh}
-main{max-width:880px;margin:0 auto;padding:clamp(40px,8vw,96px) max(5vw,16px) 64px}
-h1{font:700 clamp(40px,7vw,60px)/1 "Barlow Condensed",sans-serif;letter-spacing:.01em;margin:0}
-.intro{color:var(--muted);margin:10px 0 40px;font-size:17px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:20px}
-.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:inherit;text-decoration:none;box-shadow:var(--shadow);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
-.card:hover{transform:translateY(-3px);border-color:var(--accent)}
-.card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.card img{display:block;width:100%;height:auto;aspect-ratio:780/470;object-fit:cover;background:var(--line);border-bottom:1px solid var(--line)}
-.body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
-.card h2{font:700 28px/1.05 "Barlow Condensed",sans-serif;margin:0;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.card h2 span{color:var(--accent);font-size:22px;transition:transform .15s ease}
-.card:hover h2 span{transform:translateX(4px)}
-.card p{margin:0;color:var(--muted)}
-.url{margin-top:auto;padding-top:10px;font-size:13px;color:var(--accent);font-weight:600}
-footer{margin-top:56px;color:var(--muted);font-size:13px}
-@media (prefers-reduced-motion:reduce){.card,.card h2 span{transition:none}.card:hover{transform:none}}
+:root{color-scheme:light dark;--bg:#f3f1ea;--panel:#fbfaf6;--ink:#1b211e;--line:#dcd9cf;--accent:#2c6a4d}
+@media (prefers-color-scheme:dark){:root{--bg:#121614;--panel:#1a201d;--ink:#e8ece9;--line:#2b3430;--accent:#7cc39e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Public Sans",system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px 16px}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;width:min(100%,360px)}
+a{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:inherit;text-decoration:none;transition:border-color .15s ease,transform .15s ease}
+a:hover{border-color:var(--accent);transform:translateX(3px)}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+img{width:56px;height:34px;object-fit:cover;border-radius:6px;flex:none;background:var(--line)}
+b{font:600 22px/1 "Barlow Condensed",sans-serif;letter-spacing:.01em;flex:1}
+span{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){a{transition:none}a:hover{transform:none}}
 </style>
 </head>
 <body>
-<main>
-  <h1>Projects</h1>
-  <p class="intro">Websites I've built. Pick one to open it.</p>
-  <div class="grid" id="grid"></div>
-  <footer>ronush8 · hosted on GitHub Pages</footer>
-</main>
+<ul id="list" aria-label="Websites"></ul>
 <script>
 // To add a website, copy one block below and change its details.
 const SITES = [
   {
     name: "Trailhead Atlas",
     url: "/trailhead-atlas/",
-    desc: "An interactive world map of famous hikes and local gems, with photos, route lines and sources.",
     img: "img/trailhead-atlas.jpg"
   },
 ];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById("grid").innerHTML = SITES.map(s => `
-  <a class="card" href="${esc(s.url)}">
-    ${s.img ? `<img src="${esc(s.img)}" alt="" loading="lazy" width="780" height="470">` : ""}
-    <div class="body">
-      <h2>${esc(s.name)}<span aria-hidden="true">→</span></h2>
-      <p>${esc(s.desc)}</p>
-      <div class="url">${esc(location.host + s.url)}</div>
-    </div>
-  </a>`).join("");
+document.getElementById("list").innerHTML = SITES.map(s => `
+  <li><a href="${esc(s.url)}">${s.img ? `<img src="${esc(s.img)}" alt="" width="56" height="34">` : ""}<b>${esc(s.name)}</b><span aria-hidden="true">→</span></a></li>`).join("");
 </script>
 </body>
 </html>
